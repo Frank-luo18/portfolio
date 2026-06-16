@@ -1,1 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank | Mathematics with Statistics Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0F3460',
+                        lightGray: '#F1F5F9',
+                        tealAccent: '#06B6D4',
+                        softBlue: '#1A4B8C'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+            .fade-in {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            }
+            .fade-in.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .nav-link {
+                @apply relative hover:text-tealAccent transition-colors duration-300;
+            }
+            .nav-link::after {
+                content: '';
+                @apply absolute left-0 bottom-[-4px] w-0 h-[2px] bg-tealAccent transition-all duration-300;
+            }
+            .nav-link:hover::after {
+                @apply w-full;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 scroll-smooth">
+    <!-- Sticky Navbar -->
+    <nav id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-deepBlue">Frank<span class="text-tealAccent">.</span></a>
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="nav-link font-medium">Home</a>
+                <a href="#about" class="nav-link font-medium">About</a>
+                <a href="#alevels" class="nav-link font-medium">A-Levels</a>
+                <a href="#skills" class="nav-link font-medium">Skills</a>
+                <a href="#projects" class="nav-link font-medium">Projects</a>
+                <a href="#achievements" class="nav-link font-medium">Achievements</a>
+                <a href="#contact" class="nav-link font-medium">Contact</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-deepBlue text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4 bg-white">
+            <a href="#home" class="nav-link font-medium py-2">Home</a>
+            <a href="#about" class="nav-link font-medium py-2">About</a>
+            <a href="#alevels" class="nav-link font-medium py-2">A-Levels</a>
+            <a href="#skills" class="nav-link font-medium py-2">Skills</a>
+            <a href="#projects" class="nav-link font-medium py-2">Projects</a>
+            <a href="#achievements" class="nav-link font-medium py-2">Achievements</a>
+            <a href="#contact" class="nav-link font-medium py-2">Contact</a>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section id="home" class="min-h-[90vh] flex items-center bg-gradient-to-br from-lightGray to-white">
+        <div class="container mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-deepBlue leading-tight">
+                    Frank — <span class="text-tealAccent">Mathematics with Statistics</span> Portfolio
+                </h1>
+                <p class="text-xl mt-4 text-slate-600 font-medium">A‑Level Student | Aspiring Statistician & Data-Focused Mathematician</p>
+                <p class="mt-6 text-slate-700 max-w-lg leading-relaxed">
+                    Driven by a deep passion for pure mathematics, statistical analysis, probability theory and data modelling. I leverage quantitative reasoning across my A-Level subjects to build a rigorous foundation for undergraduate study in Mathematics with Statistics at top-tier universities.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-deepBlue text-white px-6 py-3 rounded-md hover:bg-softBlue transition-colors duration-300 font-medium">
+                        View My Projects
+                    </a>
+                    <a href="#contact" class="border border-deepBlue text-deepBlue px-6 py-3 rounded-md hover:bg-deepBlue hover:text-white transition-all duration-300 font-medium">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+            <div class="fade-in flex justify-center">
+                <img src="https://picsum.photos/seed/frankmaths/400/400" alt="Frank academic portrait" class="rounded-xl shadow-md w-[320px] h-[320px] object-cover border-4 border-tealAccent/20">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">About Me</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <img src="https://picsum.photos/seed/frankmaths/400/400" alt="Frank academic portrait" class="rounded-xl shadow-md w-full max-w-md mx-auto">
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold text-softBlue mb-4">Why Mathematics with Statistics?</h3>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        My fascination with numbers extends far beyond abstract equations; I am captivated by how mathematical frameworks can interpret real-world data, quantify uncertainty and build predictive statistical models. Mathematics with Statistics offers the perfect blend of rigorous pure mathematical theory and applied data science, allowing me to explore probability, distribution theory, regression analysis and computational modelling.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        My four A-Level subjects collectively strengthen my quantitative toolkit: Mathematics delivers core calculus and algebra; Physics teaches mathematical modelling of natural systems; Chemistry reinforces numerical computation and error analysis; and Economics applies statistical inference to market data and behavioural trends. Each discipline hones my ability to frame complex problems, apply logical deduction and derive data-backed conclusions — core competencies for a statistician.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        My long-term goal is to pursue advanced statistical research, with interests spanning stochastic processes, data analytics and quantitative modelling for scientific and economic applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A-Level Profile Section -->
+    <section id="alevels" class="py-24 bg-lightGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">A-Level Profile</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">My four A-Level subjects build a cross-disciplinary quantitative foundation for Mathematics with Statistics</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Maths Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover fade-in">
+                    <div class="w-14 h-14 flex items-center justify-center rounded-full bg-deepBlue/10 text-deepBlue text-2xl mb-6">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-deepBlue mb-3">Mathematics</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Core calculus, algebra, coordinate geometry and proof techniques form the theoretical backbone for statistical theory. Mastery of integration, series and linear algebra enables advanced probability distribution and regression work.
+                    </p>
+                </div>
+                <!-- Physics Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover fade-in">
+                    <div class="w-14 h-14 flex items-center justify-center rounded-full bg-tealAccent/10 text-tealAccent text-2xl mb-6">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-deepBlue mb-3">Physics</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Emphasises mathematical modelling, experimental error analysis and statistical interpretation of empirical data. Kinematics and quantum probability develop my ability to map abstract maths onto observable real-world systems.
+                    </p>
+                </div>
+                <!-- Chemistry Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover fade-in">
+                    <div class="w-14 h-14 flex items-center justify-center rounded-full bg-deepBlue/10 text-deepBlue text-2xl mb-6">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-deepBlue mb-3">Chemistry</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Reinforces numerical computation, stoichiometric calculation and statistical treatment of lab results. Thermodynamics and reaction kinetics require precise quantitative analysis and handling of variable datasets.
+                    </p>
+                </div>
+                <!-- Economics Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover fade-in">
+                    <div class="w-14 h-14 flex items-center justify-center rounded-full bg-tealAccent/10 text-tealAccent text-2xl mb-6">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-deepBlue mb-3">Economics</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        Directly applies descriptive and inferential statistics to market trends, demand modelling and economic forecasting. Teaches me to interpret large datasets, identify correlations and quantify uncertainty in social science data.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Skills Section -->
+    <section id="skills" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">Academic Quantitative Skills</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 border border-lightGray rounded-lg card-hover fade-in">
+                    <i class="fa-solid fa-brain text-tealAccent text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-deepBlue mb-2">Mathematical Reasoning</h3>
+                    <p class="text-slate-600 text-sm">Formal proof construction, logical deduction and abstract mathematical argumentation for statistical theory.</p>
+                </div>
+                <div class="p-6 border border-lightGray rounded-lg card-hover fade-in">
+                    <i class="fa-solid fa-table-columns text-tealAccent text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-deepBlue mb-2">Statistical Analysis</h3>
+                    <p class="text-slate-600 text-sm">Dataset cleaning, descriptive statistics, hypothesis testing and linear regression modelling.</p>
+                </div>
+                <div class="p-6 border border-lightGray rounded-lg card-hover fade-in">
+                    <i class="fa-solid fa-dice text-tealAccent text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-deepBlue mb-2">Probability & Data Interpretation</h3>
+                    <p class="text-slate-600 text-sm">Distributions, random variables, stochastic modelling and evaluating statistical significance.</p>
+                </div>
+                <div class="p-6 border border-lightGray rounded-lg card-hover fade-in">
+                    <i class="fa-solid fa-xmark text-tealAccent text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-deepBlue mb-2">Algebra & Calculus</h3>
+                    <p class="text-slate-600 text-sm">Multivariable calculus, matrix algebra, series and integration for continuous statistical functions.</p>
+                </div>
+                <div class="p-6 border border-lightGray rounded-lg card-hover fade-in">
+                    <i class="fa-solid fa-puzzle-piece text-tealAccent text-2xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-deepBlue mb-2">Logical Problem-Solving</h3>
+                    <p class="text-slate-600 text-sm">Structured breakdown of complex quantitative problems across maths, physics and economics datasets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-lightGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">Academic Math & Stats Projects</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Independent quantitative research projects demonstrating statistical and mathematical application</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover fade-in">
+                    <div class="h-48 bg-deepBlue/10 flex items-center justify-center text-deepBlue text-5xl">
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-deepBlue mb-3">Statistical Data Analysis Project</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Independent analysis of a large public dataset including data cleaning, correlation testing, distribution fitting and visual statistical reporting to identify meaningful trends.
+                        </p>
+                        <span class="text-xs font-medium text-tealAccent bg-tealAccent/10 px-3 py-1 rounded-full">Statistics</span>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover fade-in">
+                    <div class="h-48 bg-deepBlue/10 flex items-center justify-center text-deepBlue text-5xl">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-deepBlue mb-3">Math Modeling & Probability Project</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Constructed theoretical probability models for random events, deriving expected values and variance calculations, with simulation testing to validate mathematical predictions.
+                        </p>
+                        <span class="text-xs font-medium text-tealAccent bg-tealAccent/10 px-3 py-1 rounded-full">Pure Maths + Probability</span>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover fade-in">
+                    <div class="h-48 bg-deepBlue/10 flex items-center justify-center text-deepBlue text-5xl">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-deepBlue mb-3">Quantitative Research Essay</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            Extended written research applying statistical regression to economic or physical datasets, evaluating model accuracy and discussing limitations of statistical forecasting.
+                        </p>
+                        <span class="text-xs font-medium text-tealAccent bg-tealAccent/10 px-3 py-1 rounded-full">Econ / Physics Application</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">Achievements & Academic Awards</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="flex gap-5 p-6 border border-lightGray rounded-lg fade-in">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-tealAccent/10 flex items-center justify-center text-tealAccent text-xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-deepBlue">National Senior Mathematics Competition Placement</h4>
+                        <p class="text-slate-600 text-sm mt-1">Top tier national olympiad-style competition focused on advanced algebra, combinatorics and probability problem solving.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 border border-lightGray rounded-lg fade-in">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-tealAccent/10 flex items-center justify-center text-tealAccent text-xl">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-deepBlue">School Mathematics Subject Prize</h4>
+                        <p class="text-slate-600 text-sm mt-1">Awarded annually to the highest performing A-Level Mathematics student for consistent top grades and independent statistical research.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 border border-lightGray rounded-lg fade-in">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-tealAccent/10 flex items-center justify-center text-tealAccent text-xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-deepBlue">Academic Honours Roll (All Four A-Level Subjects)</h4>
+                        <p class="text-slate-600 text-sm mt-1">Recognised for consistent high attainment across Mathematics, Physics, Chemistry and Economics with outstanding quantitative work.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 border border-lightGray rounded-lg fade-in">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-tealAccent/10 flex items-center justify-center text-tealAccent text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-deepBlue">Economics Statistical Analysis Award</h4>
+                        <p class="text-slate-600 text-sm mt-1">Awarded for exceptional quantitative research essay utilising regression and data modelling techniques for market analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-lightGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-deepBlue">Contact Me</h2>
+                <div class="w-16 h-1 bg-tealAccent mx-auto mt-4"></div>
+                <p class="mt-4 text-slate-600 max-w-xl mx-auto">For university admissions enquiries, academic collaboration or further portfolio discussion</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold text-deepBlue mb-6">Contact Information</h3>
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-deepBlue/10 flex items-center justify-center text-deepBlue">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500">Email</p>
+                                <p class="font-medium text-slate-800">frank.stats.application@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-deepBlue/10 flex items-center justify-center text-deepBlue">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500">LinkedIn</p>
+                                <p class="font-medium text-slate-800">linkedin.com/in/frank-maths-stats</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-deepBlue/10 flex items-center justify-center text-deepBlue">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500">Current Study</p>
+                                <p class="font-medium text-slate-800">A-Level Student | Mathematics with Statistics Applicant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <form class="bg-white p-8 rounded-xl shadow-sm">
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                            <input type="text" class="w-full border border-slate-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealAccent/40 focus:border-tealAccent" placeholder="Your Name">
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full border border-slate-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealAccent/40 focus:border-tealAccent" placeholder="your@email.com">
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full border border-slate-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-tealAccent/40 focus:border-tealAccent" placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-deepBlue text-white py-3 rounded-md hover:bg-softBlue transition-colors duration-300 font-medium">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deepBlue text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-2">Frank</h3>
+            <p class="text-slate-300">Mathematics with Statistics | University Application Portfolio</p>
+            <div class="mt-6 flex justify-center gap-5 text-xl">
+                <a href="#" class="text-slate-300 hover:text-tealAccent transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-slate-300 hover:text-tealAccent transition-colors"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            <div class="mt-8 border-t border-slate-700 pt-6 text-sm text-slate-400">
+                © All Rights Reserved — Frank Academic Portfolio
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu after link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Fade In Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Navbar shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) navbar.classList.add('shadow-md');
+            else navbar.classList.remove('shadow-md');
+        });
+    </script>
+</body>
+</html>
