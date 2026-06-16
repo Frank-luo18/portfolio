@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank | Mathematics with Statistics | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#06B6D4',
+                        secondary: '#4F46E5',
+                        dark: '#0F172A',
+                        light: '#F8FAFC',
+                        accent: '#7DD3FC',
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(90deg, #06B6D4, #4F46E5);
+            }
+            .bg-glass {
+                background: rgba(15, 23, 42, 0.7);
+                backdrop-filter: blur(12px);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-15px); }
+                100% { transform: translateY(0px); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light overflow-x-hidden font-mono">
+    <div id="particles" class="fixed top-0 left-0 w-full h-full z-0"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-glass py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-gradient">FRANK</a>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+                <a href="index.html" class="text-primary font-bold">Home</a>
+                <a href="about.html" class="hover:text-primary transition">About</a>
+                <a href="alevels.html" class="hover:text-primary transition">A-Levels</a>
+                <a href="projects.html" class="hover:text-primary transition">Projects</a>
+                <a href="contact.html" class="hover:text-primary transition">Contact</a>
+            </div>
+            <button class="md:hidden text-xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center relative z-10 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="animate-float">
+                <h1 class="text-[clamp(3rem,8vw,7rem)] font-bold leading-none mb-4">
+                    <span class="text-gradient">FRANK</span>
+                </h1>
+                <h2 class="text-[clamp(1.5rem,4vw,3rem)] text-light/90 mb-8">
+                    Mathematics & Statistics
+                </h2>
+                <p class="text-lg md:text-xl text-light/70 max-w-2xl mx-auto mb-12">
+                    A‑Level | Math • Physics • Chemistry • Economics | Aspiring Statistician
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="projects.html" class="px-8 py-4 bg-primary text-dark font-bold rounded-lg hover-scale shadow-lg shadow-primary/20">
+                    View Projects
+                </a>
+                <a href="about.html" class="px-8 py-4 border border-primary text-primary font-bold rounded-lg hover-scale">
+                    About Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        particlesJS("particles", {
+            particles: {
+                number: { value: 80 },
+                color: { value: "#06B6D4" },
+                opacity: { value: 0.3 },
+                size: { value: 3 },
+                line_linked: { enable: true, distance: 150, color: "#4F46E5", opacity: 0.2 },
+                move: { enable: true, speed: 1 }
+            }
+        });
+    </script>
+</body>
+</html>
